@@ -1,0 +1,7 @@
+.swimlane-wrap { overflow-x: auto; }
+.swimlane text { font-size: 11px; fill: var(--text); }
+.swimlane .label { cursor: pointer; }
+.swimlane .label:hover { fill: var(--accent); text-decoration: underline; }
+.swimlane .axis text { fill: var(--muted); font-size: 10px; }
+.swimlane .row-bg:hover { fill: var(--accent-soft); }
+.doc-grid td { font-size: .78rem; }

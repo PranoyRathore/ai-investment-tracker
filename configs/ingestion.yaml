@@ -1,0 +1,88 @@
+# Ingestion worker: python -m agentic_ai.ingestion.watch
+# Watches data/raw/, then chunks, embeds and stores every new file in Postgres.
+
+# Folders under data/raw/ that are watched, and the file names picked up in each.
+# Anything else, such as company_tickers.json or temporary files, is ignored.
+watch:
+  sec:
+    folder: sec/{ticker}
+    patterns: ["*.htm", "*.html", "*.txt"]
+  transcripts:
+    folder: transcripts/{ticker}
+    patterns: ["*.json"]
+  other:
+    folder: other/{ticker}
+    patterns: ["*.htm", "*.html", "*.txt", "*.pdf"]
+
+settle_seconds: 2          # a file must keep the same size this long before it is read
+scan_interval_minutes: 15  # catch-up scan of data/raw/ against the documents table
+
+# Document kinds and the segmenter that reads each one. A new kind needs only a new line.
+document_kinds:
+  10-K: filing
+  10-Q: filing
+  8-K: filing
+  earnings_call: transcript
+  investor_release: generic
+  sustainability_report: generic
+  annual_report: generic
+  company_article: generic
+  investor_presentation: generic
+
+# Turns a document's source into the label shown on the Source panel.
+source_tiers:
+  sec_edgar: primary
+  alpha_vantage: secondary
+  company: primary
+
+# Chunking rule: paragraphs are the unit, short neighbours in the same section or speaker
+# turn are merged, long ones are split at sentence boundaries, and table rows are left out.
+segmentation:
+  version: seg-1
+  min_chars: 200
+  target_chars: 1600
+  max_chars: 2400
+
+# Stages that run automatically. "analyse" puts each new document through both analysis
+# workflows (disclosures, then the KPIs of its company); remove it to stop LLM calls.
+automatic_stages: [chunk, embed, analyse]
+
+analysis:
+  documents_since: 2026-12-07  # only documents first seen on or after this date; older ones need a manual run
+  quiet_minutes: 10            # wait until no file has arrived or changed for this long, so a batch runs together
+  max_documents_per_pass: 20   # the worker goes back to ingesting between passes
+  retry_minutes: 60            # after a failed pass (API error, credits used up), try again this much later
+
+# Documents whose content is wrong. The catch-up scan marks each one invalid: its passages are
+# removed so nothing searches or cites them, while the row and raw file stay for auditing. The
+# content hash ties an entry to that exact file, so a corrected download under the same path
+# is processed normally.
+invalid_documents:
+  - raw_path: transcripts/CNC/2024Q2.json
+    content_hash: 625cc4cf3fa6a50c9adc90df7a229438d703b245ea6bbac609b7ac81e1a24ee7
+    reason: Alpha Vantage returned Woodside Energy's 2024 half-year results call under the symbol CNC.
+
+retries:
+  max_attempts: 3
+  backoff_seconds: [60, 300, 1800]
+
+# The embedding model. A local model needs no API key and has no quota. Changing the model
+# clears the old vectors when the worker next starts and re-embeds every passage, because
+# vectors from different models can't be compared.
+embedding:
+  provider: fastembed          # fastembed (local, ONNX) or google_genai
+  model: BAAI/bge-base-en-v1.5
+  dimensions: 768
+  cache_dir: models            # where fastembed keeps the weights (about 210 MB)
+  threads: 20                  # CPU threads; null uses them all
+  batch_size: 256              # passages read from Postgres and embedded together
+  model_batch_size: 32         # passages per model call (32 was fastest on this laptop)
+  document_format: "{title}\n{text}"
+  # Only for API providers: pacing and the daily quota.
+  per_minute: 90
+  daily_budget: null           # null means no daily limit (local models)
+  reserve_for_search: 0
+  # Gemini settings, kept for switching back: provider google_genai, model gemini-embedding-2,
+  # per_minute 90, daily_budget 1000, reserve_for_search 150 (the free tier allows about
+  # 1,000 embeddings a day), document_format "title: {title} | text: {text}",
+  # query_format "task: search result | query: {query}".

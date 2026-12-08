@@ -1,0 +1,29 @@
+.review-layout { display: grid; grid-template-columns: 300px 1fr 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 1100px) { .review-layout { grid-template-columns: 1fr; } }
+.queue ol { list-style: none; padding: 0; margin: 0; max-height: 70vh; overflow: auto; }
+.queue li { padding: .5rem; border-radius: 6px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.queue li:hover, .queue li.selected { background: var(--accent-soft); }
+.queue .kind { font-size: .72rem; text-transform: uppercase; color: var(--muted); }
+.edit-grid { display: grid; grid-template-columns: auto 1fr; gap: .4rem .75rem; align-items: center; margin: .75rem 0; }
+.edit-grid label { color: var(--muted); font-size: .85rem; }
+.actions { display: flex; gap: .5rem; margin-top: .75rem; flex-wrap: wrap; }
+.filters { display: flex; gap: .75rem; flex-wrap: wrap; }
+.queue li { display: flex; gap: .5rem; align-items: flex-start; }
+.queue li .pick { margin-top: .2rem; }
+.queue .reason { color: var(--warn); text-transform: none; }
+.bulk { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .25rem 0 .5rem; border-bottom: 1px solid var(--line); margin-bottom: .25rem; }
+.small-btn { padding: .2rem .6rem; font-size: .8rem; }
+.notice.info { background: var(--accent-soft); color: var(--accent); }
+.notice.good { background: var(--good-soft); color: var(--good); }
+.card-disclosures, .merged, .quotes { list-style: none; padding: 0; margin: .25rem 0 .75rem; }
+.card-disclosures li { display: flex; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.quotes li { padding: .25rem 0; font-size: .9rem; }
+.merged li { display: flex; gap: .5rem; align-items: center; padding: .2rem 0; }
+.merge-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
+.timeline-line { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.recent { margin-top: 1rem; }
+.recent-table { width: 100%; border-collapse: collapse; }
+.recent-table th, .recent-table td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.recent-table tr.undone td { color: var(--muted); text-decoration: line-through; }
+.recent-table tr.undone td:last-child { text-decoration: none; }
+.badge.bad { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }

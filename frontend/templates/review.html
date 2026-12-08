@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Review Queue · AI Investment Tracker{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/review.css">{% endblock %}
+{% block content %}
+<section class="page-head"><div><h1>Review Queue</h1>
+<p class="muted">Approve, edit or reject each disclosure against its source.</p></div>
+<div class="filters">
+  <label class="filter">Company <select id="ticker"><option value="">All</option></select></label>
+  <label class="filter">Show <select id="kind">
+    <option value="">Everything</option><option value="initiative">Initiative cards</option>
+    <option value="disclosure">Disclosures</option><option value="link">Initiative links</option>
+    <option value="criterion_score">Criterion scores</option><option value="time_measurement">Time measurements</option>
+  </select></label>
+  <label class="filter">Reason <select id="problem"><option value="">Any</option></select></label>
+</div></section>
+<div class="review-layout">
+  <section class="card queue">
+    <h2>Queue <span id="queue-total" class="pill"></span></h2>
+    <div class="bulk" id="bulk">
+      <label class="small"><input type="checkbox" id="select-all"> All shown</label>
+      <span class="small muted" id="selected-count"></span>
+      <button type="button" class="small-btn" id="bulk-approve" disabled>Approve</button>
+      <button type="button" class="small-btn danger" id="bulk-reject" disabled>Reject</button>
+    </div>
+    <ol id="queue-list"></ol>
+  </section>
+  <section class="card" id="review-item"><p class="muted">Pick an item from the queue.</p></section>
+  <section class="card" id="review-source"></section>
+</div>
+<section class="card recent"><h2>Recent decisions</h2>
+<p class="small muted">Undo reverses a decision and everything applied with it.</p>
+<table class="recent-table"><thead><tr><th>When</th><th>What</th><th>Decision</th><th>Also decided</th><th></th></tr></thead>
+<tbody id="recent-list"></tbody></table></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pages/review.js"></script>{% endblock %}

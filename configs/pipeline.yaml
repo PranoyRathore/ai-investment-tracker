@@ -1,0 +1,57 @@
+# Data pipeline: python -m agentic_ai.data_pipeline.run
+# Needs SEC_USER_AGENT and ALPHAVANTAGE_API_KEY in .env.
+
+# Top 15 US P&C and health insurers by market cap (companiesmarketcap.com, Oct 2026).
+# Excludes brokers, life insurers, conglomerates (Berkshire, CVS) and non-US-domiciled
+# companies (Arch Capital). Chubb is Swiss-incorporated but included: it files 10-Ks
+# and writes mostly US business.
+companies:
+  - UNH    # UnitedHealth Group (health)
+  - CB     # Chubb (P&C)
+  - PGR    # Progressive (P&C)
+  - ELV    # Elevance Health (health)
+  - TRV    # Travelers (P&C)
+  - CI     # Cigna Group (health)
+  - ALL    # Allstate (P&C)
+  - HUM    # Humana (health)
+  - AIG    # American International Group (P&C)
+  - HIG    # The Hartford (P&C)
+  - CNC    # Centene (health)
+  - CINF   # Cincinnati Financial (P&C)
+  - WRB    # W. R. Berkley (P&C)
+  - MKL    # Markel Group (P&C)
+  - AIZ    # Assurant (specialty P&C)
+# Company details used by the database and the web app. The list above stays the source
+# of which companies are downloaded; segment drives the Overview filter.
+company_details:
+  UNH:  {name: UnitedHealth Group, segment: health}
+  CB:   {name: Chubb, segment: p_and_c}
+  PGR:  {name: Progressive, segment: p_and_c}
+  ELV:  {name: Elevance Health, segment: health, former_names: [Anthem]}
+  TRV:  {name: Travelers, segment: p_and_c}
+  CI:   {name: Cigna Group, segment: health}
+  ALL:  {name: Allstate, segment: p_and_c}
+  HUM:  {name: Humana, segment: health}
+  AIG:  {name: American International Group, segment: p_and_c}
+  HIG:  {name: The Hartford, segment: p_and_c}
+  CNC:  {name: Centene, segment: health}
+  CINF: {name: Cincinnati Financial, segment: p_and_c}
+  WRB:  {name: W. R. Berkley, segment: p_and_c}
+  MKL:  {name: Markel Group, segment: p_and_c}
+  AIZ:  {name: Assurant, segment: p_and_c}
+
+years_back: 5
+
+sec:
+  forms: [10-K, 10-Q, 8-K]
+  eight_k_items: ["2.02"]   # keep only earnings 8-Ks (Item 2.02, Results of Operations)
+  # Exhibits to download with each form, for every company. A filing without them is fine.
+  exhibits:
+    8-K: [EX-99]    # earnings press releases
+    10-K: [EX-13]   # annual report, when a company puts its MD&A and financials there
+
+transcripts:
+  enabled: true
+  # Alpha Vantage free keys allow ~25 requests/day. Re-run daily until the backfill is done;
+  # finished quarters are skipped.
+  max_requests_per_run: 25

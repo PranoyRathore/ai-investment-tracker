@@ -1,0 +1,48 @@
+# Search terms for the disclosure flow. Both lists are configuration, so they can be
+# improved without changing code. The KPI flow's queries live in configs/kpis/.
+
+# Exact terms and phrases. Passages matching any of them are always sent to extraction.
+terms:
+  - AI
+  - artificial intelligence
+  - machine learning
+  - generative AI
+  - GenAI
+  - large language model
+  - LLM
+  - natural language processing
+  - computer vision
+  - predictive model
+  - predictive analytics
+  - neural network
+  - deep learning
+  - automation
+  - robotic process automation
+  - straight-through processing
+  - digital transformation
+  - chatbot
+  - virtual assistant
+  - agentic
+  - AI agent
+  - copilot
+  - data science
+  - advanced analytics
+  # Program names found during extraction are added here.
+  - Innovation 2.0
+
+# Plain-language concept queries for semantic search.
+concept_queries:
+  - using automation to process claims or cases without manual handling
+  - savings from technology and AI investment
+  - deploying artificial intelligence tools to employees across the company
+  - models that help underwriters price and select risks
+  - investing in data, analytics and digital capabilities
+  - a pilot program using new technology that is being rolled out more broadly
+  - reducing handling time or cycle time with technology
+  - digital tools that improve the customer or member experience
+  - a target for productivity or expense savings from technology
+
+search:
+  passages_per_document: 12     # hybrid results kept per document and query set
+  term_matches_per_document: 40  # cap on passages kept only because they name a term
+  context_passages: 1            # neighbours on each side sent with a passage

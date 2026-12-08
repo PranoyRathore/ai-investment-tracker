@@ -1,0 +1,162 @@
+id: base_score
+name: Base Score
+question: Is the company equipped to invest in new AI projects?
+method: rubric
+scale: [0, 0.5, 1]            # 0 means no evidence was found
+points_to_100: 20             # (criteria total / 5) x 100
+period: fiscal_year
+applies_to: [all]
+evidence_tier: assessed
+unit: points
+caveats: >-
+  A score of 80 is not an 80% probability of success. The rubric and weights are judgment
+  calls, not a validated method. A criterion with no evidence scores 0, so a low score can
+  reflect missing documents rather than a missing capability.
+company_weights: {}           # optional per-company overrides, e.g. {UNH: {data: 0.3, ...}}
+
+dimensions:
+  data:
+    name: Data readiness
+    weight: 0.25
+    criteria:
+      large_historical_data:
+        question: Does the company describe or report use of any large historical data assets?
+        full: Describes using data at scale, such as decades of claims records, millions of members or transactions, or petabytes of data
+        partial: Mentions proprietary or historical data assets without describing their scale or use
+      data_ownership:
+        question: Does the company own its data, or does it rely on third-party or other sources?
+        full: Describes proprietary data it collects and controls itself, such as its own claims, policy, member or care records, as its main data source
+        partial: Describes relying on a mix of its own data and third-party, licensed or vendor data, or mentions its own data only in general terms
+      data_governance:
+        question: Does the company demonstrate or practice any data-governance policies?
+        full: Describes enterprise data-governance policies, standards or a governance body in practice
+        partial: Mentions data governance or data management in general terms
+      demonstrated_ai_usability:
+        question: Has the company shown, or does it have a history of, data that is applicable to building AI or can be used to train AI?
+        full: Describes models or AI tools built or trained on its own data
+        partial: Says its data supports analytics, modeling or AI without a concrete example
+      published_data_quality:
+        question: Does the company publish data-quality results?
+        full: Publishes measured data-quality results, such as completeness or error rates
+        partial: Describes data-quality controls or monitoring without results
+  integration:
+    name: Technology and integration
+    weight: 0.20
+    criteria:
+      enterprise_ai_platform:
+        question: Does the company currently run an enterprise AI platform, or is it readily equipped to do so?
+        full: Describes a company-wide AI or machine-learning platform used across businesses
+        partial: Mentions AI tools or platforms in one area only, or describes cloud and data platforms built to support AI
+      multi_model_architecture:
+        question: Does the company currently use several or any AI models in its architecture?
+        full: Describes using multiple models, model providers or a model-agnostic architecture
+        partial: Mentions using one AI model or provider
+      internal_system_integration:
+        question: Is AI integrated with the company's core internal systems, such as policy, claims, documentation or care platforms?
+        full: Describes AI embedded in core systems or workflows through integration or APIs
+        partial: Mentions modernizing core systems or cloud migration without AI integration
+      production_deployment:
+        question: Does the company have any AI projects in production or deployment, and have they been successfully deployed?
+        full: Describes AI tools in production use at scale, with results that show the deployment succeeded
+        partial: Describes pilots or limited deployments, or production use without results
+      public_operational_metrics:
+        question: Does the company publish any public operational metrics for its AI systems?
+        full: Publishes metrics such as number of models in production, usage volumes or automation rates
+        partial: Gives qualitative statements about AI operations
+  governance:
+    name: Governance
+    weight: 0.20
+    criteria:
+      responsible_ai_principles:
+        question: Has the company practiced or adopted any responsible-AI principles?
+        full: Describes adopted responsible or ethical AI principles or a policy
+        partial: Mentions responsible use of AI in general terms
+      model_inventory:
+        question: Does the company keep a model inventory along with risk classification?
+        full: Describes a model inventory or risk tiering of models
+        partial: Mentions model risk management without an inventory or classification
+      lifecycle_governance:
+        question: Does the company govern AI across its lifecycle (development, validation, monitoring)?
+        full: Describes validation, testing and monitoring of models across their lifecycle
+        partial: Mentions one lifecycle control, such as validation or monitoring
+      oversight_and_audit:
+        question: Is AI subject to board, committee or audit oversight, and is there a human in the loop?
+        full: Names a board committee, AI governance committee or audit review of AI, or describes human review of AI outputs or decisions
+        partial: Says management oversees AI risk without a named body, or mentions human oversight of AI in general terms
+      published_assurance:
+        question: Does the company publish AI assurance results, such as audits or bias testing outcomes?
+        full: Publishes results of audits, bias tests or external assurance
+        partial: Says audits or testing take place without results
+  talent:
+    name: Talent
+    weight: 0.15
+    criteria:
+      technical_workforce:
+        question: Does the company have the technical workforce or skills needed to build and deploy AI?
+        full: Describes a technology, data or engineering workforce with AI skills, with its size or the AI work it has delivered
+        partial: Mentions technology staff or skills without AI capability or numbers
+      internal_ai_development:
+        question: Can the company develop AI internally with the skills it has?
+        full: Describes building its own models or AI tools in house
+        partial: Mainly buys or licenses AI with some customization
+      cross_functional_model:
+        question: Does the company have a cross-functional operating model to enable AI (business and technology together)?
+        full: Describes a center of excellence, AI office or business-technology teams for AI
+        partial: Mentions collaboration on technology without a defined model
+      specialized_disciplines:
+        question: Does the company employ specialized disciplines, such as data scientists or ML engineers?
+        full: Describes teams of data scientists, ML engineers or AI researchers
+        partial: Mentions analytics or data roles in general
+      training_and_development:
+        question: Does the company train employees in relevant AI and data skills?
+        full: Describes AI or data training programs with reach or numbers
+        partial: Mentions upskilling or training in general terms
+  adoption:
+    name: Adoption
+    weight: 0.10
+    criteria:
+      broad_employee_access:
+        question: Are employees encouraged to use AI, and are AI tools accessible to them?
+        full: Says AI tools are available to most or all employees, or describes programs encouraging their use, or gives large user numbers
+        partial: Says AI tools are available to some groups of employees
+      reported_regular_use:
+        question: Does the company report regular use of AI tools?
+        full: Reports usage figures, such as daily or weekly active users or queries
+        partial: Says employees use AI tools without figures
+      production_usage:
+        question: Is AI used in daily business processes, including AI the company built itself?
+        full: Describes AI, including its own AI tools, used routinely in core processes such as underwriting, claims or care
+        partial: Describes AI use in limited or supporting processes
+      workflow_transformation:
+        question: Has AI changed or redesigned any business workflows?
+        full: Describes workflows redesigned around AI or automation
+        partial: Describes AI assisting existing workflows
+      adoption_reporting:
+        question: Does the company report any detailed adoption and outcome results of AI?
+        full: Reports adoption and outcomes with numbers, such as time saved or cases handled
+        partial: Reports outcomes qualitatively
+  financial:
+    name: Financial capacity
+    weight: 0.10
+    evidence_years: 1         # only the scored year's documents: these criteria ask about current results
+    criteria:
+      strong_current_earnings:
+        question: Does the company report strong current earnings?
+        full: Reports profitable results with growth in earnings for the period
+        partial: Reports profitable results with flat or falling earnings
+      strong_cash_generation:
+        question: Does the company report strong cash generation within the past three years?
+        full: Reports strong or growing operating cash flow across the past three years
+        partial: Reports positive operating cash flow without strength or growth, or for one year only
+      sustained_tech_investment:
+        question: Has the company consistently invested in technology?
+        full: States technology investment amounts over several years, or a sustained multi-year program
+        partial: Mentions technology investment without amounts or duration
+      large_capital_base:
+        question: Does the company have a capital base large enough to support developing and maintaining AI projects?
+        full: Reports large shareholders' equity, strong capital ratios or excess capital
+        partial: Reports adequate capital
+      reinvestment_capacity:
+        question: Does the company show capacity to reinvest, such as funding growth while returning capital?
+        full: Describes funding investment alongside buybacks or dividends, or excess capital deployment
+        partial: Describes capital returns or investment, but not both

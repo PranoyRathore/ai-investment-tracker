@@ -1,0 +1,9 @@
+.heatmap-wrap { overflow-x: auto; }
+.heatmap { border-collapse: separate; border-spacing: 2px; }
+.heatmap th { font-size: .72rem; text-transform: none; letter-spacing: 0; padding: 0 .2rem; border: none; white-space: nowrap; }
+.heatmap th.company { text-align: right; padding-right: .5rem; }
+.heatmap td { width: 30px; height: 26px; padding: 0; border: none; border-radius: 3px; text-align: center; font-size: .7rem; cursor: pointer; }
+.heatmap td.nodocs { background: repeating-linear-gradient(45deg, #f1f2f5, #f1f2f5 3px, #e3e6eb 3px, #e3e6eb 6px); cursor: default; }
+.heatmap td.zero { background: #f4f6fa; }
+.heatmap td.notcovered { background: #dfe2e8; cursor: default; }
+.heatmap td:hover:not(.nodocs):not(.notcovered) { outline: 2px solid var(--text); }

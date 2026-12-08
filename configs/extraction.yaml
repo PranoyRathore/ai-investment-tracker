@@ -1,0 +1,110 @@
+# Analysis pipeline: python -m agentic_ai.analysis.run
+# Each stage has its own model and prompt version. Results are cached by text, model and
+# prompt version, so changing either one makes the stage run again.
+# Each stage's model is set here (LLM_MODEL in .env applies only to the chat agents).
+# Model names are "<provider>:<model-id>", where provider is google_genai or openrouter.
+
+stages:
+  extract:
+    # openrouter:<model-id> uses OPENROUTER_API_KEY (paid, no daily cap);
+    # google_genai:<model-id> uses GOOGLE_API_KEY (free tier: 500 requests a day per model).
+    model: openrouter:google/gemini-3.5-flash-lite
+    prompt_version: extract-v9
+    max_tokens: 8000
+    passages_per_call: 6    # passages read together in one call, each with its context
+    per_minute: 60
+    temperature: 0
+  judge:
+    # Second check on each disclosure. It sees only the quote and passage (not the extractor's
+    # labels). On the 40-item test, gemini-3.5-flash-lite caught all bad items; DeepSeek V4
+    # Flash ignored identical rejected examples and returned answers that contradicted
+    # their own reasons.
+    model: openrouter:google/gemini-3.5-flash-lite
+    prompt_version: judge-v3
+    max_tokens: 1000
+    per_minute: 60
+    # Past reviewer decisions shown as examples: the closest kept and the closest rejected
+    # quotes, only when they are close enough to be the same kind of statement.
+    kept_examples: 3
+    rejected_examples: 2
+    example_min_similarity: 0.8
+  link:
+    model: openrouter:google/gemini-3.5-flash-lite
+    prompt_version: link-v1
+    per_minute: 60
+    max_tokens: 2000
+    candidates: 5           # closest initiatives the LLM compares against
+    auto_match: 0.92        # similarity at or above which a same-name match is automatic
+    auto_new: 0.55          # similarity below which a new initiative is proposed directly
+    review_below: 0.7       # link confidence that goes to the review queue
+  assess:
+    model: openrouter:google/gemini-3.5-flash-lite
+    prompt_version: assess-v2
+    per_minute: 60
+    max_tokens: 4000
+    passages_per_criterion: 8
+  check:
+    # Second check on criterion scores: re-reads the same passages and agrees or suggests
+    # another score. Agreed scores need no review.
+    model: openrouter:google/gemini-3.5-flash-lite
+    prompt_version: check-v2
+    per_minute: 60
+    max_tokens: 1000
+    passages_per_criterion: 8   # same as assess, so the check reads what the scorer read
+  grade:
+    # Eval grader for free text (summaries, rationales): a different model family from the
+    # one that wrote them. Used only by the evals (python -m agentic_ai.evals.run).
+    model: openrouter:anthropic/claude-haiku-5.5
+    prompt_version: grade-v2
+    per_minute: 60
+    max_tokens: 800
+  measure:
+    model: openrouter:google/gemini-3.5-flash-lite
+    prompt_version: measure-v6
+    per_minute: 60
+    max_tokens: 4000
+    passages_per_company: 30   # from the concept queries; every passage matching search.candidate_patterns is added
+
+timeline:
+  quiet_quarters: 4
+  # What counts as a covered quarter for gone_quiet: "filing_and_call" needs both a
+  # 10-Q or 10-K and an earnings call; "filing_or_call" needs either one.
+  coverage_rule: filing_and_call
+  # A paragraph copied word for word from an earlier filing is shown, but doesn't reset
+  # the gone_quiet clock.
+  repeats_reset_clock: false
+
+# Text that is boilerplate wherever it appears, decided by code rather than the LLM (the LLM
+# labels it inconsistently). Matching passages are skipped by extraction, and disclosures
+# already taken from them are marked risk_boilerplate.
+boilerplate:
+  sections:                    # whole sections, by document kind
+    10-K: [part_i_item_1a, part_ii_item_9a]     # Risk Factors; Controls and Procedures
+    10-Q: [part_ii_item_1a, part_i_item_4]      # Risk Factors; Controls and Procedures
+  forward_looking_phrases: ["forward-looking statement", "forward looking statement"]
+  bullet_share: 0.5            # a passage is a bullet list when this share of its lines are bullets
+  look_back: 6                 # passages searched back for the paragraph that introduces a list
+  about_blocks: true           # the "About <company>" block at the end of press releases
+
+# Scope, decided by code from the words in the quote (the LLM took AI from the surrounding
+# passage or the analyst's question, even when told not to). A quote naming an AI term is
+# ai_specific, or ai_and_digital when it also names another technology term; a quote naming
+# no AI term is broad_technology. Matching ignores case except for the bare abbreviations.
+scope:
+  ai_terms: [artificial intelligence, machine learning, machine-learning, generative, large language model,
+             natural language processing, computer vision, neural network, deep learning, chatbot,
+             virtual assistant, agentic, AI agent, copilot, predictive model]
+  ai_abbreviations: [AI, GenAI, LLM, LLMs, ML, NLP]   # matched as whole words, case-sensitive
+  ai_products: []              # AI products whose quotes may not say "AI", e.g. "Optum Real"
+  # Words that follow an AI term and describe it rather than adding other technology work
+  # ("AI tools", "AI-enabled capabilities").
+  ai_followers: [technology, technologies, tool, tools, model, models, capabilities, capability,
+                 solutions, solution, platform, platforms, systems, system, applications, application]
+  other_terms: [automation, automate, automated, automating, digital, digitize, digitization, data, analytics,
+                technology, technologies, tech, platform, platforms, software, system, systems, API, APIs,
+                cloud, online, portal, app, apps, IT, cyber, cybersecurity, self-service]
+
+# Decisions on text that repeats word for word (the same quote for the same company).
+repeats:
+  copy_reviews: true           # a reviewer's decision applies to identical quotes
+  copy_judge: true             # the judge's verdict is reused for identical quotes

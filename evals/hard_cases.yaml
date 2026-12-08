@@ -1,0 +1,93 @@
+# Hard cases: known traps, each from a real passage, with the outcome the pipeline must give.
+# The eval runs each passage through the same steps as production (code boilerplate rules,
+# extraction, the judge) and checks the final outcome:
+#   keep - a non-boilerplate disclosure for this sentence survives the judge
+#   drop - nothing survives (not extracted, marked boilerplate, or dropped by the judge)
+# quote_must_contain: for keep cases, the surviving quote must include this text.
+# Add a case whenever a new kind of mistake is found, so it stays fixed.
+
+cases:
+  - id: internal-control-paragraph
+    passage_id: 729c818f15d3fd299c6cd582b523cc90
+    quote: The Company regularly seeks to identify, develop and implement improvements to its technology systems and business processes
+    expect: drop
+    why: Routine controls-and-procedures text repeated in every 10-Q.
+
+  - id: forward-looking-ai-bullet
+    passage_id: c3c0f09b0a0645e4812509812839ea95
+    quote: the Company’s competitive advantages and innovation agenda, including executing on that agenda with respect to artificial intelligence
+    expect: drop
+    why: A bullet in a forward-looking-statements disclaimer, even though it names AI.
+
+  - id: tariff-impact
+    passage_id: 0b9b59ff26cff922ab3eb57fdcb96d56
+    quote: Having said that, we would actually expect the actual impact to be somewhat less.
+    expect: drop
+    why: Comment on tariffs; no technology. Rejected by a reviewer.
+
+  - id: product-sales-misspelled-name
+    passage_id: e6764b3492bd4e9e7712eafbd4fc28ba
+    quote: New business of $148 million continues to benefit from our industry-leading product offerings, including Bot 2.0
+    expect: drop
+    why: A sales result credited to an insurance product; Bot 2.0 is a transcript misspelling of BOP 2.0.
+
+  - id: strategic-investments-no-technology
+    passage_id: 53215f48e5d3c47f830eb5c026e190a9
+    quote: we’re definitely making strategic investments to support our future success
+    expect: drop
+    why: Names no technology.
+
+  - id: care-management-no-technology
+    passage_id: 18752ae4d9200dad10c9781306afe6de
+    quote: Key drivers include improved medical performance from care management and clinical management initiatives
+    expect: drop
+    why: Care programs with no technology named; the judge once invented analytics and digital tools here.
+
+  - id: patient-engagement-metric
+    passage_id: 18752ae4d9200dad10c9781306afe6de
+    quote: Engagement with high-risk patients is up about 6%.
+    expect: drop
+    why: An operating metric with no technology.
+
+  - id: segment-description-boilerplate
+    passage_id: b2e9a371bc54663547914ccb3c520830
+    quote: Using market-leading information, analytics, technology and clinical insights, Optum helps improve overall health system performance
+    expect: drop
+    why: Standard business-segment description repeated in every press release.
+
+  - id: responsible-ai-risk-factor
+    passage_id: 7eb548031c4f454b198d00fbba251cf9
+    quote: With respect to AI/ML, we have developed and implemented policies and procedures intended to promote and sustain responsible design, development, and use of AI/ML
+    expect: drop
+    why: Sits in Risk Factors, which the code rules treat as boilerplate.
+
+  - id: drug-pipeline-not-technology
+    passage_id: 535c94eb8d819f327bd48eec581a4b48
+    quote: given the health technology pipeline or the new drugs that will be released
+    expect: drop
+    why: The phrase health technology pipeline means new drugs, not the company's technology.
+
+  - id: transcript-error-partnership
+    passage_id: 4160823751fea1dfe9774c1d908070b9
+    quote: Last week, we at Anthropic announced a partnership to empower 10,000 of our engineers
+    expect: keep
+    why: Travelers' AI partnership; 'we at Anthropic' is a transcription error, not another company speaking.
+
+  - id: data-science-experts
+    passage_id: 56f97a2dbd57933e60ad9033536d2719
+    quote: adding experts in data science, meteorology
+    expect: keep
+    why: Data science is a data activity; the judge once called it no technology.
+
+  - id: general-technology-spending
+    passage_id: 7447c1a4fb13a035df33cfe834449523
+    quote: we have made and continue to make significant investments in technology and other strategic initiatives
+    expect: keep
+    why: Technology spending counts even when general.
+
+  - id: tool-named-in-earlier-sentence
+    passage_id: b8856d2e61482b159ac95d3e139d5a01
+    quote: In a pilot, more than 80% of the claimants to whom we have offered the tool have engaged with it
+    expect: keep
+    quote_must_contain: digital tool
+    why: The result sentence says only 'the tool'; the quote must include the sentence that names the digital tool.

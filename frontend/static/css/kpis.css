@@ -1,0 +1,14 @@
+.bars text { font-size: 11px; fill: var(--text); }
+.bars .bar { cursor: pointer; fill: var(--accent); }
+.bars .bar:hover { fill: #173f99; }
+.bars .axis text { fill: var(--muted); font-size: 10px; }
+.dim-table td.num { width: 70px; }
+.def-card dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .75rem; font-size: .85rem; }
+.def-card dt { color: var(--muted); }
+.def-card dd { margin: 0; }
+.coverage td.computed { color: var(--good); }
+.coverage td.not_computable { color: var(--warn); }
+.coverage td.not_run { color: var(--muted); }
+.criterion { border-top: 1px solid var(--line); padding: .5rem 0; }
+.criterion .score { font-weight: 650; }
+.teg-value { font-weight: 650; font-size: 1.05rem; }

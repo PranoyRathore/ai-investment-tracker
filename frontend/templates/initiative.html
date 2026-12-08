@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Initiative · AI Investment Tracker{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/initiative.css">{% endblock %}
+{% block content %}
+<div id="initiative" data-id="{{ initiative_id }}">
+  <section class="page-head"><div>
+    <p class="crumb"><a id="crumb-company" href="/">Company</a></p>
+    <h1 id="initiative-name">Initiative</h1>
+    <p class="muted" id="initiative-meta"></p>
+  </div><div id="initiative-status"></div></section>
+  <div class="grid-2 wide-left">
+    <section class="card"><h2>What was said, in order</h2><ol id="vertical-timeline" class="vtimeline"></ol></section>
+    <div>
+      <section class="card"><h2>Status history</h2><ul id="events" class="events"></ul></section>
+      <section class="card"><h2>Targets and outcomes</h2><div id="pairs"></div></section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pages/initiative.js"></script>{% endblock %}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-ai"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=1.0",
+    "langgraph>=1.0",
+    "langchain-google-genai",
+    "langchain-openai",  # OpenRouter's OpenAI-compatible API
+    "langchain-text-splitters",
+    "psycopg[binary]>=3.2",
+    "psycopg-pool>=3.2",
+    "pgvector>=0.4",
+    "numpy",
+    "watchdog",
+    "fastembed",  # local embedding model (ONNX, no PyTorch)
+    "fastapi>=0.115",
+    "uvicorn",
+    "jinja2",
+    "httpx",
+    "beautifulsoup4",
+    "edgartools==5.62.1",  # pinned: a new version can change filing text that stored quotes must match
+    "python-dotenv",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai"]
+rag = ["langchain-community"]
+dev = ["pytest", "jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentic_ai = ["database/migrations/*.sql", "prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Overview · AI Investment Tracker{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/overview.css">{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>AI Disclosure Overview</h1>
+    <p class="muted">AI and digital disclosures by company and quarter.</p>
+  </div>
+  <label class="filter">Segment
+    <select id="segment"><option value="">All companies</option></select>
+  </label>
+</section>
+<section id="tiles" class="tiles"></section>
+<section class="card">
+  <h2>Disclosure heatmap</h2>
+  <div id="heatmap" class="heatmap-wrap"><p class="muted">Loading…</p></div>
+  <div class="legend" id="legend"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pages/overview.js"></script>{% endblock %}

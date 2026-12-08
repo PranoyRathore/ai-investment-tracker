@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Stored copy · AI Investment Tracker{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/document.css">{% endblock %}
+{% block content %}
+<div id="document" data-id="{{ document_id }}">
+  <section class="page-head"><div><h1 id="doc-title">Stored copy</h1><p class="muted" id="doc-meta"></p></div></section>
+  <article class="card stored-copy" id="doc-body"><p class="muted">Loading…</p></article>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pages/document.js"></script>{% endblock %}

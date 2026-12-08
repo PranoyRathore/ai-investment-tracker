@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}KPI Explorer · AI Investment Tracker{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/kpis.css">{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div><h1>KPI Explorer</h1><p class="muted">KPI results by company, with the inputs behind each value.</p></div>
+  <label class="filter">KPI <select id="kpi-select"></select></label>
+</section>
+<div class="grid-2 wide-left">
+  <section class="card" id="kpi-main"><p class="muted">Loading…</p></section>
+  <section class="card" id="definition-card"></section>
+</div>
+<section class="card" id="lineage" hidden></section>
+<section class="card"><h2>Coverage grid</h2><p class="muted small">KPI availability by company.</p><div id="coverage"></div></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pages/kpis.js"></script>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ ticker }} · AI Investment Tracker{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/company.css">{% endblock %}
+{% block content %}
+<div id="company" data-ticker="{{ ticker }}">
+  <section class="page-head"><div><h1 id="company-name">{{ ticker }}</h1><p class="muted" id="company-meta"></p></div></section>
+  <section class="card">
+    <h2>Initiative timeline</h2>
+    <p class="muted small">Initiatives by quarter, colored by stage.</p>
+    <div id="swimlane" class="swimlane-wrap"><p class="muted">Loading…</p></div>
+    <div id="status-legend" class="legend"></div>
+  </section>
+  <div class="grid-2">
+    <section class="card"><h2>KPIs</h2><div id="company-kpis"></div></section>
+    <section class="card"><h2>Documents collected</h2><div id="company-docs"></div></section>
+  </div>
+  <section class="card"><h2>Latest disclosures</h2><div id="company-disclosures"></div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pages/company.js"></script>{% endblock %}

@@ -1,0 +1,47 @@
+id: time_efficiency_gain
+name: Time Efficiency Gain (TEG)
+question: How much did an AI or digital investment reduce the time one of the company's own processes takes?
+method: measurement
+result_per: workflow          # one result per company and AI workflow
+unit: percent
+applies_to: [all]
+evidence_tier: calculated     # reported when only a percentage is published
+caveats: Times are the company's own statements, and companies measure time in different ways.
+search:
+  concept_queries:
+    - AI reduced the time to complete a process from hours to minutes
+    - automation cut processing time in half
+    - claims are now handled faster because of artificial intelligence
+    - turnaround time fell after deploying the new technology
+  # Passages matching all four patterns (PostgreSQL regexes) are always read as well: a time
+  # word, a change, a number and a technology word. The LLM decides whether the saving is
+  # caused by AI or digital investment; the patterns only make sure no candidate is skipped.
+  candidate_patterns:
+    - '(\m(seconds?|minutes?|hours?|days?|weeks?|times?)\M|faster|quicker|turnaround|turn-around)'
+    - '(reduc|\mcut|faster|quicker|shorten|decreas|\mfell\M|lower|sav(e|ed|es|ing)|accelerat|\mfrom\M[^.]{0,40}\mto\M|improv)'
+    - '(\d[\d,.]*\s*(%|percent|seconds?|minutes?|hours?|days?|weeks?)|\min half\M)'
+    - '(\mAI\M|artificial intelligence|machine learning|automat|digital|technolog|generative|\mGen ?AI\M|algorithm|self-service|platform|\mtools?\M|robotic|analytics|predictive)'
+# The words the LLM gives for the credited technology must name one (Python regex, case-insensitive),
+# so a sentence that only restates the time saving cannot stand in for the cause.
+attribution_pattern: '\b(AI|A\.I\.|artificial intelligence|machine learning|ML|generative|gen ?AI|LLMs?|large language models?|agentic|automat\w*|digital\w*|technolog\w*|algorithm\w*|self-service|platform|software|robotic\w*|bots?|predictive|analytics|models?|straight-through|online|app|tools?)\b'
+extract:                      # fields the LLM fills, each with its exact quote
+  workflow: text
+  time_before: {value, low, high, unit}
+  time_after: {value, low, high, unit}
+  published_reduction_pct: {value, low, high, bound, kind}   # low and high for a range; bound: exact, more_than, about or up_to; kind: less_time or faster
+  attribution: [ai, digital, not_stated]           # with the words naming the technology
+  what_changed: [time, volume, productivity, outcome]   # only time counts
+  achieved: bool                                   # false for goals and forecasts
+  own_process: bool                                # false for customers using a product the company sells
+  time_type: [T, C, W, S]
+formula: (time_before - time_after) / time_before * 100
+fallback: published_reduction_pct   # "X% faster" becomes (1 - 1 / (1 + X/100)) x 100 less time
+time_types:
+  T: Employee touch time
+  C: End-to-end cycle time
+  W: Customer wait time
+  S: System processing time
+evidence_grade:
+  A: Before and after times published
+  B: Percentage reduction published
+  ND: No published times

@@ -1,0 +1,515 @@
+documents:
+  - raw_path: transcripts/HIG/2026Q1.json
+    status: draft
+    disclosures:
+      - quote: We are continuing to transform underwriting workflows, including through an AI assistant that augments key components of the underwriting process.
+        type: deployment
+        scope: ai_specific
+        initiative: AI underwriting assistant
+      - quote: Across Global Specialty, we are continuing to invest in the automation of lower complexity risk and enhancing underwriting workflows in more complex areas.
+        type: investment
+        scope: broad_technology
+      - quote: Results were driven by a double-digit increase in quote activity, strong sales management and continued investments in technology that are translating into stronger value propositions for customers and brokers.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: Additionally, we continue to enhance our digital capabilities and deepen API connectivity with HR and benefits administration platforms, driving greater ease of doing business and a more seamless customer experience.
+        type: deployment
+        scope: broad_technology
+        initiative: HR and benefits platform integrations
+      - quote: In Business Insurance, a diversified portfolio, strong distribution relationships, disciplined underwriting and technology-enabled execution continue to drive profitable growth at attractive returns.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: The employee benefits expense ratio of 26.7% increased 1.3 points compared to 25.4% in first quarter 2025, driven by higher staffing costs and higher technology costs.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: And we're one of the digital leaders in small business and increasingly in middle, particularly the small end of middle.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: So we started early last year, really working hard within our sales and across our sales team, essentially investing in our sales footprint as well as market analytics to do a much better job engaging at the local level.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: And then second, we've been very clear in talking about our investments, our technology investments in the benefits business. And that's across absence, across our HR technology integrations that we have.
+        type: investment
+        scope: broad_technology
+        initiative: HR and benefits platform integrations
+      - quote: I think we've invested heavily, and as you said, our new product and platform, particularly in the direct channel. We're rolling out the same product and platform in essence, in the agency channel, which, again, the independent agent channel is a great strength of ours.
+        type: investment
+        scope: broad_technology
+        initiative: Personal insurance product and platform
+      - quote: But the investments that we've made in product, technology, customer experiences, things that we are doing with AI, they're all aimed at customer experiences that are about supporting the long-term growth.
+        type: investment
+        scope: ai_and_digital
+      - quote: I mean it's still a significant amount of money on a percentage basis or dollar level, but I think we've been able to complement our distribution partners with technology, with service, with making their lives easier.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: That's why we've been talking more about our multimodal capabilities, whether through agents and advice channels, direct, embedded, or other technologies.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: A lot of our digital investments, our service centers in small and middle are really about that partnership with the agents.
+        type: investment
+        scope: broad_technology
+
+  - raw_path: transcripts/HIG/2026Q2.json
+    status: draft
+    disclosures:
+      - quote: Our investments in automation and digital service, which have driven speed, ease, and accuracy of quoting, also position us well as wholesale and retail brokers seek to consolidate business with a smaller number of underwriting partners.
+        type: investment
+        scope: broad_technology
+      - quote: We continue to invest in AI-enabled capabilities that enhance underwriting effectiveness by providing faster access to risk insights directly in our underwriting workflows.
+        type: investment
+        scope: ai_specific
+        initiative: AI underwriting assistant
+      - quote: Our underwriters continue to own the decision, leveraging AI-enabled capabilities that provide deeper insights and enhance underwriting consistency.
+        type: deployment
+        scope: ai_specific
+        initiative: AI underwriting assistant
+      - quote: For example, in middle and large, early results are encouraging with underwriting activities being completed in a fraction of the time— increasing productivity and enabling underwriters to spend more time expanding agent and broker relationships to drive increased submission flow.
+        type: outcome
+        scope: broad_technology
+        initiative: AI underwriting assistant
+      - quote: We have exciting use cases and are making significant investments in underwriting, claims, and customer-facing operations.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: We are trying to complete the rollout in agency as quickly as we can.
+        type: deployment
+        scope: broad_technology
+        optional: true
+      - quote: By combining claims insights, risk engineering expertise, and technology-enabled tools we help customers identify risk earlier, take action sooner, and improve outcomes over time.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: We were pleased with another strong quarter of fully insured premium growth, benefiting from excellent sales execution, persistency in the low 90s, and continued investments in technology.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: We believe our integrated benefits platform differentiates us in the market and together with strong persistency and disciplined execution positions employee benefits to continue generating attractive growth and margins.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: In business insurance, a diversified portfolio, strong distribution relationships, disciplined underwriting, and technology-enabled execution continue to drive profitable growth at attractive returns.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: The underlying combined ratio increased from the prior year primarily due to an increase in the international loss ratio and a higher expense ratio driven by technology costs.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: The employee benefits expense ratio of 25.2 improved 0.5 points compared with 25.7 in second quarter 2025, driven by the impact of earned premium growth and a lower commission ratio, partially offset by higher technology costs.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: Our technology advantages provide an efficient experience for retail brokers.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: Elyse, our AI initiatives build on an excellent existing platform. We are focused on underwriting operations, which includes customer-facing activities, call centers, billing, premium audit, and claims.
+        type: strategy
+        scope: ai_and_digital
+      - quote: Claire and her team are exploring whether to build custom AI or use vendor capabilities.
+        type: strategy
+        scope: ai_specific
+        optional: true
+
+  - raw_path: transcripts/HUM/2026Q1.json
+    status: draft
+    disclosures:
+      - quote: This includes centralizing certain teams, expanding outsourcing and increased automation of processes.
+        type: deployment
+        scope: broad_technology
+      - quote: And we continue to enhance our claims and cost trend monitoring practices, including anomaly detection to identify and react to claims and payment trends faster as well as to improve first-time payment accuracy.
+        type: deployment
+        scope: broad_technology
+      - quote: Over the longer term, we see significant opportunities to consolidate our relationships and increase service and quality for our membership and our patients, at the same time, it will also reduce costs, continuing to standardize and simplify our processes while leveraging technology to use more automation and create efficiency.
+        type: strategy
+        scope: broad_technology
+
+  - raw_path: transcripts/HUM/2026Q2.json
+    status: draft
+    disclosures:
+      - quote: "Our goals have been threefold: first, to be simpler, leaner and faster, so driving efficiencies while reducing friction for our customers; second, to lead on innovation, leveraging automation and AI and the best-performing vendors; and third, to attract the best talent and ensure effective performance management."
+        type: strategy
+        scope: ai_and_digital
+      - quote: CarePlus is a legacy health plan acquisition that we integrated into our core platforms to eliminate redundancy, which drives greater value and scale while maintaining our reputable CarePlus brand in Florida.
+        type: deployment
+        scope: broad_technology
+        optional: true
+      - quote: We're not reflecting big benefits yet from technology; over time, we think there's an opportunity there, but really making good progress.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: The more that you do that is about simplifying processes, simplifying our data management.
+        type: strategy
+        scope: broad_technology
+        optional: true
+
+  - raw_path: sec/HIG/8-K_2026-07-23_0000874766-26-000059__ex991earningsnewsrelease63.htm
+    status: draft
+    disclosures:
+      - quote: “Supported by market-leading positions and differentiated capabilities across Property and Casualty and Employee Benefits, we continue to execute with discipline while investing in technology, data, artificial intelligence and customer-focused risk insights that strengthen our competitive position and further differentiate The Hartford in the marketplace.”
+        type: investment
+        scope: ai_and_digital
+      - quote: The Employee Benefits expense ratio of 25.2 improved from 25.7 in second quarter 2025, driven by the impact of earned premium growth and lower commissions, partially offset by higher technology costs.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: Underlying combined ratio of 85.8 increased from 84.8 in second quarter 2025, primarily due to an increase in the international loss ratio and a higher expense ratio, driven by technology costs.
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: Expense ratio of 25.2 improved 0.5 points from 25.7 in second quarter 2025, driven by the impact of earned premium growth and a lower commission ratio, partially offset by higher technology costs.
+        type: investment
+        scope: broad_technology
+        optional: true
+
+  - raw_path: sec/HUM/8-K_2026-07-29_0000049071-26-000045__a2q2026humanaincpostedrema.htm
+    status: draft
+    disclosures: []
+
+  - raw_path: sec/HUM/8-K_2026-07-29_0000049071-26-000045__hum-2026q2xex99x1briefxjul.htm
+    status: draft
+    disclosures:
+      - quote: The intent of the program is to re-align the company’s cost structure, operating model, and technology footprint with evolving market conditions.
+        type: strategy
+        scope: broad_technology
+        optional: true
+
+  - raw_path: sec/HUM/10-Q_2026-07-29_0000049071-26-000050__hum-20260630.htm
+    status: draft
+    disclosures:
+      - quote: In addition, in response to sustained macroeconomic, regulatory and competitive pressures impacting the industry, we initiated a substantial multi-year transformation program designed to re-align our cost structure, operating model and technology footprint with evolving market conditions.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: At the core of this strategy is our integrated care delivery model, which unites quality care, high member engagement, and sophisticated data analytics.
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: Our ongoing capital expenditures primarily relate to our information technology initiatives, support of services in our primary care operations including medical and administrative facility improvements necessary for activities such as the provision of care to members, claims processing, billing and collections, wellness solutions, care coordination, regulatory compliance and customer service.
+        type: investment
+        scope: broad_technology
+        optional: true
+
+  - raw_path: transcripts/CB/2026Q3.json
+    status: draft
+    disclosures:
+      - quote: "Our digital transformation programs and other efficiencies are visibly appearing. That's all around employing foundational tech and data and a smart layer of technology, algorithmic, large language, and agentic-related."
+        type: deployment
+        scope: ai_and_digital
+      - quote: "Look, we're employing all of the best practices around governance and management of not simply our data, but the tools that we employ at the smart layer, which is algorithmic, but more to the point, large language model and agentic, and how we control and limit what they can do, where they can do it, how they can do it, how we instruct for it."
+        type: deployment
+        scope: ai_and_digital
+      - quote: "That plus technology, the amount of data that we have that give us insight into risk selection and pricing, and then the technology to enable the local reach in relationship and a compelling proposition to both quote it quickly, issue it with few questions, service it quickly, match to the human-to-human of agent-to-company relationship on a local basis."
+        type: strategy
+        scope: broad_technology
+      - quote: "In managing the risk, I imagine we are going to have a combination of coverage clarifications, ultimately exclusions, and separate AI-related liability coverages."
+        type: strategy
+        scope: ai_specific
+        optional: true
+      - quote: "Our advantages from product breadth, local geography, massive capabilities up and down the chain, from largest companies to small business, and our data and technology and the power of it, that continues to emerge in spite of and, of course, in context of a soft market."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "To our direct marketing business in Asia and Latin America, we're the largest direct marketers of insurance, digitally and by phone, of consumer businesses up and down the chain as I explained it, from lower middle-income people to middle income."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "Then protecting our own perimeter and multiple layers of detection and defense against third-party or external use of agentics and AI that could imperil Chubb's own data or systems."
+        type: deployment
+        scope: ai_and_digital
+        optional: true
+      - quote: "As those evolve past algorithmic and to AI-related, we have used the same template and the same governance processes."
+        type: deployment
+        scope: ai_specific
+        optional: true
+      - quote: "We've improved the tools, we've improved the techniques that we use, and the automation and humans in the loop to manage all of that."
+        type: deployment
+        scope: broad_technology
+        optional: true
+      - quote: "Our ability to do that and the scale advantage to invest in technology and use data to inform broadly, that is a whole-market advantage for Chubb that is enduring."
+        type: investment
+        scope: broad_technology
+        optional: true
+  - raw_path: transcripts/PGR/2026Q3.json
+    status: draft
+    disclosures:
+      - quote: "And we have invested in digital experiences that help customers engage with us easily and confidently."
+        type: investment
+        scope: broad_technology
+      - quote: "Over many years, we have been early developers and adopters of tools such as chatbots and predictive AI to enhance pricing, underwriting, marketing, customer retention, and the accuracy and efficiency of claims handling."
+        type: deployment
+        scope: ai_specific
+      - quote: "We are now in the next generation of technology, including generative and agentic AI, with the same long-term mindset."
+        type: strategy
+        scope: ai_and_digital
+      - quote: "To support that learning, we have made generative AI tools broadly available across the organization."
+        type: deployment
+        scope: ai_specific
+      - quote: "We already have dozens of advanced AI initiatives in production that are delivering meaningful results with a clear line of sight to significantly more value."
+        type: deployment
+        scope: ai_specific
+      - quote: "We also established an AI Strategy Council to evaluate the longer-term opportunities and implications of these technologies."
+        type: deployment
+        scope: ai_and_digital
+        initiative: AI Strategy Council
+      - quote: "Consistent with our core values, our responsible AI governance and risk management program draws on talent from across the enterprise and is designed to support the responsible use of AI for our customers, claimants, consumers, employees, job applicants, and other constituencies while meeting our compliance obligations."
+        type: deployment
+        scope: ai_specific
+      - quote: "Looking at where we stand today, we are leaning in by testing and researching agentic technology ourselves."
+        type: deployment
+        scope: ai_specific
+      - quote: "And then we've continued to evolve, whether it's our AutoQuote Explorer, BusinessQuote Explorer, or HomeQuote Explorer. We feel the same way about agentic, and we're doing a lot of testing internally as well."
+        type: deployment
+        scope: ai_specific
+      - quote: "We're monitoring closely, and we're preparing, assuming that agentic shopping has the potential to become an important acquisition channel for us."
+        type: strategy
+        scope: ai_specific
+      - quote: "Yes, Andrew, I would only add that the reason we should have confidence is because both in claims and in our CRM organization, we're investing in technology that helps our customers self-serve more easily."
+        type: investment
+        scope: broad_technology
+      - quote: "We have consistently developed and applied technology to make insurance easier to understand, buy, and use."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "At the same time, we are mindful of the risks associated with advanced AI and are taking a disciplined and responsible approach."
+        type: strategy
+        scope: ai_specific
+        optional: true
+      - quote: "AI is also considered through our enterprise risk management process, and our Board, including its technology committee, oversees technology-related risks and opportunities."
+        type: strategy
+        scope: ai_and_digital
+        optional: true
+      - quote: "We believe this combination of innovation, strong governance, and a focus on measurable outcomes positions us well to capture the long-term potential of AI while managing its risks thoughtfully."
+        type: strategy
+        scope: ai_specific
+        optional: true
+      - quote: "Over the last few weeks, we estimate we received agentic inbound interactions representing a rounding error relative to our overall volume."
+        type: strategy
+        scope: ai_specific
+        optional: true
+      - quote: "And those are just us getting more efficient, making sure as we roll out new technologies, we get more efficient."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "So we're excited about the efficiencies we're gaining as we see more technology solutions and more process solutions."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "We are surgical about every technology project, every process project, to make sure that it makes us more efficient if that's the reason we're doing it."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "And we're seeing some pretty steep increases in customers' willingness to shop, service, and start their claims process themselves, using the technology that we're investing in."
+        type: investment
+        scope: broad_technology
+        optional: true
+      - quote: "We have a lot of different tests and pilots, and we're involved with many different vendors as we think about this because we do believe it could absolutely change behavior, and we want to be out in front of it."
+        type: deployment
+        scope: broad_technology
+        optional: true
+      - quote: "And we have so much data; that's our competitive advantage."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "Our biggest competitive advantage, I believe, with pricing is our industry-leading segmentation, including our UBI, our Snapshot."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "Unless there's a massive change in acquisition cost, I think our ability to leverage our scale, leverage our data, and actually revise rates more frequently and with a smaller magnitude is essential to winning with more frequent shopping that potentially is automated or done by an agent."
+        type: strategy
+        scope: broad_technology
+        optional: true
+  - raw_path: transcripts/CI/2026Q3.json
+    status: draft
+    disclosures:
+      - quote: "We are continuing to enhance our technology platforms, better connecting the different components of the pharmacy benefit to create a simpler, more flexible experience for patients and clients."
+        type: deployment
+        scope: broad_technology
+      - quote: "We also introduced new capabilities in Cigna Healthcare in September with the launch of HealthSense, our data- and technology-powered customer engagement solution, which will start with oncology but broaden to other conditions over time."
+        type: deployment
+        scope: broad_technology
+        initiative: HealthSense
+      - quote: "Our expertise in complex care, combined with our clinical capabilities, data, advanced analytics, and AI, enables us to deliver greater personalization at scale, improve affordability, and create more value for the people we serve."
+        type: strategy
+        scope: ai_and_digital
+      - quote: "We see the emergence of data, modern technologies, advanced analytics, and AI allowing us to drive personalization in ways that we could not even three to five years ago."
+        type: strategy
+        scope: ai_and_digital
+      - quote: "Our Accelerate to 1 initiative specifically uses a combination of technology, workforce effectiveness, and vendor rationalization to drive $3 billion of run-rate savings by 2030, $3 billion of gross run-rate savings by 2030."
+        type: target
+        scope: broad_technology
+        initiative: Accelerate to 1
+      - quote: "We are focused on three areas: automation and process modernization, talent effectiveness, and how we manage our suppliers, partners, and vendors."
+        type: strategy
+        scope: broad_technology
+        initiative: Accelerate to 1
+      - quote: "In terms of where the savings come from, we expect roughly 70% to 80% of that $3 billion in gross savings to come from automation, modernization, and talent effectiveness."
+        type: target
+        scope: broad_technology
+        initiative: Accelerate to 1
+      - quote: "As we talked about before, we built out our analytics and clinical data so we can price at the right levels and also see early performance."
+        type: deployment
+        scope: broad_technology
+      - quote: "By responsibly leveraging our data, clinical expertise, and technology, we can identify needs earlier, deliver more personalized support, and improve health outcomes while lowering the total cost of care."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "Our disciplined pricing, coupled with advanced analytics and insights, enables our steady medical care ratio performance."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "Third, our Accelerate to 1 modernization and productivity initiative will drive savings across the enterprise."
+        type: strategy
+        scope: broad_technology
+        initiative: Accelerate to 1
+        optional: true
+      - quote: "Across our businesses, we are coupling data and insights with our clinical and analytical expertise, resulting in disciplined pricing, timely patient support, and consultative solutions for clients."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "You see that strategy coming to life through capabilities like HealthSense, expanding specialty infrastructure, and continued innovation across our pharmacy businesses."
+        type: strategy
+        scope: broad_technology
+        initiative: HealthSense
+        optional: true
+      - quote: "This phase also includes all the technology enhancements and implementation-readiness work that is required."
+        type: deployment
+        scope: broad_technology
+        optional: true
+      - quote: "All of this is enabled by technology and AI, continuous improvement, and a lot of execution rigor."
+        type: strategy
+        scope: ai_and_digital
+        initiative: Accelerate to 1
+        optional: true
+      - quote: "Rather, we see tremendous benefits to patients through connecting data with individual context, along with coordinating care across providers, plan designs, and so on."
+        type: strategy
+        scope: broad_technology
+        optional: true
+  - raw_path: transcripts/ELV/2026Q3.json
+    status: draft
+    disclosures:
+      - quote: "Our Elevate medical cost management platform is helping our teams identify emerging cost drivers earlier and translate those insights into targeted action. This year, the platform has identified more than $300 million in anticipated savings."
+        type: outcome
+        scope: broad_technology
+        initiative: Elevate
+      - quote: "Turning to Carelon, we are building a connected clinical platform to intervene across more of the care journey and assume risk where we can improve outcomes and lower costs."
+        type: deployment
+        scope: broad_technology
+      - quote: "Then we have AI-enabled workflows that help translate that information into earlier support through our risk-based programs, including, for example, care in the home."
+        type: deployment
+        scope: ai_specific
+      - quote: "AI-enabled analytics have helped us identify potentially inappropriate billing and utilization patterns earlier."
+        type: deployment
+        scope: ai_and_digital
+      - quote: "That is an area that we have been investing in, particularly with some of our digital solutions and, more importantly, our care management as well as our advocacy."
+        type: investment
+        scope: broad_technology
+      - quote: "What we are trying to do is make sure that, as this area has expanded, we are leveraging our AI capabilities to understand abnormalities in claims and what is happening with respect to this population."
+        type: deployment
+        scope: ai_specific
+      - quote: "We remain focused on managing medical costs, using technology to increase productivity, and allocating capital with discipline."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "Examples here could be HealthOS and some of our connected clinical data."
+        type: deployment
+        scope: broad_technology
+        initiative: HealthOS
+        optional: true
+      - quote: "The final comment I'll make here is that we have very good and broad access to the Blues network and to the BlueCard claims data."
+        type: strategy
+        scope: broad_technology
+        optional: true
+      - quote: "That's supported by evidence-based review and enhanced analytics."
+        type: deployment
+        scope: broad_technology
+        optional: true
+      - quote: "It will be important that we deploy our payment integrity capabilities to make sure that we are reviewing claims across the spectrum to avoid any type of misuse in the Medicaid space, while at the same time making sure that families have access to the care that they need."
+        type: deployment
+        scope: broad_technology
+        optional: true
+
+  - raw_path: transcripts/UNH/2025Q3.json
+    status: draft
+    label_disclosures: false
+    time_measurements:
+      - quote: I mean just some metrics for ambulatory outpatient claims coding show a 73% productivity increase over prevailing solutions.
+        workflow: ambulatory outpatient claims coding
+        reduction: {value: 73}
+        time_type: T
+      - quote: And for hospital inpatient coding, it showed a 23% increase in productivity.
+        workflow: hospital inpatient coding
+        reduction: {value: 23}
+        time_type: T
+      - quote: We are seeing early results in our East region, which serves nearly 5 million patients, where we have generated a 3% per visit productivity increase quarter-over-quarter, driven by targeted improvements in scheduling, workflow efficiency, and patient acquisition.
+        workflow: per-visit productivity
+        reduction: {value: 3}
+        time_type: T
+        optional: true
+  - raw_path: transcripts/UNH/2026Q1.json
+    status: draft
+    label_disclosures: false
+    time_measurements:
+      - quote: Our unique PreCheck Prior Authorization capability reduces prescription approval time from over 8 hours to under 30 seconds
+        workflow: prescription approval
+        before: {value: 8, unit: hours, bound: more_than}
+        after: {value: 30, unit: seconds, bound: less_than}
+        time_type: C
+  - raw_path: transcripts/UNH/2026Q2.json
+    status: draft
+    label_disclosures: false
+    time_measurements:
+      - quote: "A few examples: administrative efficiency where AI summarizes cases and makes care managers about 40% faster and more efficient, allowing them to spend more time with patients."
+        workflow: case summarization
+        reduction: {value: 40, bound: about}
+        time_type: T
+
+criteria: []
+
+queries:
+  - query: AI assistant helping underwriters
+    ticker: HIG
+    relevant: [AI assistant that augments key components of the underwriting process, AI-enabled capabilities that enhance underwriting effectiveness]
+  - query: automating simple risks in specialty insurance
+    ticker: HIG
+    relevant: [invest in the automation of lower complexity risk]
+  - query: API connections with HR and benefits administration systems
+    ticker: HIG
+    relevant: [deepen API connectivity with HR and benefits administration platforms, HR technology integrations]
+  - query: personal lines new platform rollout to independent agents
+    ticker: HIG
+    relevant: [rolling out the same product and platform in essence, in the agency channel]
+  - query: should they build their own AI or buy from vendors
+    ticker: HIG
+    relevant: [exploring whether to build custom AI or use vendor capabilities]
+  - query: which operations are the AI initiatives focused on
+    ticker: HIG
+    relevant: [our AI initiatives build on an excellent existing platform]
+  - query: digital quoting speed for brokers
+    ticker: HIG
+    relevant: [investments in automation and digital service, which have driven speed, ease, and accuracy of quoting]
+  - query: investment in technology data and artificial intelligence
+    ticker: HIG
+    relevant: [investing in technology, data, artificial intelligence and customer-focused risk insights]
+  - query: process automation in the operating model changes
+    ticker: HUM
+    relevant: [increased automation of processes, leveraging technology to use more automation]
+  - query: goals around innovation with automation and AI vendors
+    ticker: HUM
+    relevant: [leveraging automation and AI and the best-performing vendors]
+  - query: prior authorization approval time cut to seconds
+    ticker: UNH
+    relevant: [reduces prescription approval time from over 8 hours to under 30 seconds]
+  - query: productivity gains in medical coding from AI
+    ticker: UNH
+    relevant: [73% productivity increase over prevailing solutions]
+  - query: AI making care managers faster
+    ticker: UNH
+    relevant: [AI summarizes cases and makes care managers about 40% faster]

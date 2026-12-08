@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Investment Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">AI Investment Tracker</a>
+    <nav>
+      <a href="/" class="{{ 'active' if active == 'overview' }}">Overview</a>
+      <a href="/kpis" class="{{ 'active' if active == 'kpis' }}">KPI Explorer</a>
+      <a href="/search" class="{{ 'active' if active == 'search' }}">Evidence Search</a>
+      <a href="/review" class="{{ 'active' if active == 'review' }}">Review Queue <span id="review-count" class="pill" hidden></span></a>
+    </nav>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <aside id="source-panel" class="source-panel" hidden aria-label="Source">
+    <div class="source-panel__head">
+      <h2>Source</h2>
+      <button type="button" class="icon-button" data-close-source aria-label="Close">×</button>
+    </div>
+    <div class="source-panel__body"></div>
+  </aside>
+  <footer class="footer">
+    Sources: SEC filings and earnings call transcripts · KPIs indicate association, not causation
+  </footer>
+  <script type="module" src="/static/js/components/nav.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

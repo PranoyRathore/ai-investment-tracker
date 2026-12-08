@@ -1,0 +1,7 @@
+.search-form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.search-form input[type=search] { flex: 1 1 320px; }
+.tabs { display: flex; gap: .25rem; margin-bottom: -1px; }
+.tab { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; }
+.tab.active { background: var(--surface); color: var(--text); border-color: var(--line); }
+.hit { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+.hit .meta { font-size: .8rem; color: var(--muted); }

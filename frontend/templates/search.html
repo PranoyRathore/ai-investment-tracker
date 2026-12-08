@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Evidence Search · AI Investment Tracker{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/search.css">{% endblock %}
+{% block content %}
+<section class="page-head"><div><h1>Evidence Search</h1>
+<p class="muted">Search disclosures by keyword, or all passages by meaning.</p></div></section>
+<form id="search-form" class="card search-form">
+  <input id="q" name="q" type="search" placeholder="Search disclosures and passages" autocomplete="off">
+  <select id="f-ticker" name="ticker"><option value="">All companies</option></select>
+  <select id="f-type" name="type">
+    <option value="">All types</option><option value="investment">Investment</option><option value="deployment">Deployment</option>
+    <option value="outcome">Outcome</option><option value="target">Target</option><option value="strategy">Strategy</option>
+  </select>
+  <select id="f-doc" name="doc_type"><option value="">All documents</option><option>10-K</option><option>10-Q</option><option>8-K</option><option value="earnings_call">Earnings call</option></select>
+  <input id="f-from" name="period_from" placeholder="From (2024Q1)" size="10">
+  <input id="f-to" name="period_to" placeholder="To (2025Q4)" size="10">
+  <button type="submit">Search</button>
+  <a id="csv" class="button secondary" href="/api/disclosures.csv">Export CSV</a>
+</form>
+<div class="tabs" role="tablist">
+  <button type="button" class="tab active" data-tab="disclosures">Disclosures <span id="n-disclosures" class="pill"></span></button>
+  <button type="button" class="tab" data-tab="passages">Passages by meaning <span id="n-passages" class="pill"></span></button>
+</div>
+<section class="card" id="tab-disclosures"></section>
+<section class="card" id="tab-passages" hidden></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/pages/search.js"></script>{% endblock %}

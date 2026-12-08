@@ -1,0 +1,4 @@
+.stored-copy p { white-space: pre-wrap; font-family: Georgia, serif; margin: 0 0 .9rem; }
+.stored-copy p.table { font-family: ui-monospace, Consolas, monospace; font-size: .75rem; overflow-x: auto; white-space: pre; color: var(--muted); }
+.stored-copy p.target { background: var(--highlight); outline: 6px solid var(--highlight); }
+.stored-copy .section-label { font-size: .75rem; color: var(--muted); text-transform: uppercase; margin-top: 1.2rem; }
