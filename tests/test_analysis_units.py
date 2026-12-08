@@ -568,3 +568,35 @@ def test_extraction_stores_null_text_as_empty():
                             direction="null", business_function="claims")
     assert (d.amount_text, d.metric_name, d.metric_unit, d.initiative_stage, d.direction) == (None,) * 5
     assert d.business_function == "claims"
+
+
+def test_one_command_pipeline_runs_steps_in_order_and_stops_on_failure(monkeypatch):
+    from agentic_ai import pipeline
+    calls = []
+    monkeypatch.setitem(pipeline.STEP_FUNCTIONS, "download", lambda t, e: calls.append(("download", t)))
+    monkeypatch.setitem(pipeline.STEP_FUNCTIONS, "ingest", lambda t, e: calls.append(("ingest", t)))
+    monkeypatch.setitem(pipeline.STEP_FUNCTIONS, "analyse", lambda t, e: calls.append(("analyse", t)))
+    assert pipeline.run(pipeline.STEPS, ["TRV"]) == 0
+    assert calls == [("download", ["TRV"]), ("ingest", ["TRV"]), ("analyse", ["TRV"])]
+
+    calls.clear()
+    def broken(t, e):
+        raise RuntimeError("credits used up")
+    monkeypatch.setitem(pipeline.STEP_FUNCTIONS, "ingest", broken)
+    assert pipeline.run(pipeline.STEPS) == 1
+    assert calls == [("download", None)]  # analysis never started after the failed step
+
+
+def test_one_command_pipeline_options_and_analysis_order(monkeypatch):
+    from agentic_ai import pipeline
+    seen = []
+    monkeypatch.setattr(pipeline, "run", lambda steps, tickers, estimate: seen.append((steps, tickers, estimate)) or 0)
+    monkeypatch.setattr("agentic_ai.ingestion.watch.setup_logging", lambda name: None)
+    for argv in (["--skip", "download"], ["--only", "analyse", "--tickers", "trv"], ["--estimate"]):
+        with pytest.raises(SystemExit):
+            pipeline.main(argv)
+    assert seen == [(["ingest", "analyse"], None, False), (["analyse"], ["TRV"], False),
+                    (["download", "ingest", "analyse"], None, True)]
+    runs = pipeline.analysis_runs(["TRV"])
+    assert runs[0] == ["--flow", "kpis", "--tickers", "TRV"]
+    assert [r[3] for r in runs[1:]] == ["earnings_call", "10-K", "10-Q", "8-K"]

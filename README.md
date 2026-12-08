@@ -15,6 +15,7 @@ Tracks what 15 insurance and health-insurance companies disclose about AI, from 
 │   ├── api/               # FastAPI app and JSON API
 │   ├── evals/             # Retrieval and LLM-answer evals
 │   ├── prompts/           # LLM prompts (.md)
+│   ├── pipeline.py        # One command: download, ingest, analyse
 │   └── config.py          # Loads .env, configs/*.yaml, prompts
 ├── configs/               # Pipeline, ingestion, extraction and KPI settings
 ├── frontend/              # Web app templates and static files
@@ -76,14 +77,23 @@ pytest                                     # no API calls; database tests use th
 
 ### 6. First run
 
-The documents aren't in the repository, so a new install starts empty. In order:
+The documents aren't in the repository, so a new install starts empty. One command does everything, from downloading to analysis:
 
-| Step | Command | Time |
+```powershell
+python -m agentic_ai.pipeline
+```
+
+| Step | What it does | Time |
 |---|---|---|
-| Download filings and transcripts | `python -m agentic_ai.data_pipeline.run` | SEC filings come down in one run (throttled to the SEC's rate limit). Transcripts are limited to about 25 a day on a free Alpha Vantage key, so re-run daily until the backfill finishes. |
-| Chunk and embed | `python -m agentic_ai.ingestion.watch --once` | About 7.5 hours for all 15 companies on a local model (the weights download into `models/` on first use). |
-| Analyse | `python -m agentic_ai.analysis.run --flow all` | Several hours; uses OpenRouter credit. `--stage find` estimates the LLM calls first without making any. |
-| Open the web app | `uvicorn agentic_ai.api.main:app` | http://localhost:8000 |
+| 1. download | SEC filings and earnings call transcripts into `data/raw/` | SEC filings come down in one run (throttled to the SEC's rate limit). Transcripts are limited to about 25 a day on a free Alpha Vantage key, so re-run daily until the backfill finishes. |
+| 2. ingest | Chunks and embeds every new file | About 7.5 hours for all 15 companies on a local model (the weights download into `models/` on first use). |
+| 3. analyse | KPI flow, then disclosures for earnings calls, 10-Ks, 10-Qs and 8-Ks | Several hours; uses OpenRouter credit. |
+
+- Every step skips work already done and every LLM answer is cached, so if a run stops (a network error, credits used up), the same command continues where it left off.
+- `--estimate` counts the extraction calls analysis would make without making them; `--tickers TRV UNH` limits the run to some companies; `--skip download` or `--only analyse` runs part of it.
+- Logs: `logs/pipeline_run.log`.
+
+Then open the web app with `uvicorn agentic_ai.api.main:app` at http://localhost:8000.
 
 After that, `scripts\start.ps1` starts the worker and the web app together. The worker picks up new files in `data/raw/` and puts documents first seen on or after `analysis.documents_since` (in `configs/ingestion.yaml`) through both analysis workflows automatically.
 

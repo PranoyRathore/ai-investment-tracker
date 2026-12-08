@@ -61,12 +61,14 @@ def seconds_until_pacific_midnight() -> float:
 
 
 class Worker:
-    def __init__(self, tickers=None, embed=True, once=False):
+    def __init__(self, tickers=None, embed=True, once=False, analyse=True):
         self.cfg = cached_config("ingestion")
         self.tickers = tickers
         self.once = once
         stages = tuple(self.cfg.get("automatic_stages", ["chunk", "embed"]))
-        self.stages = stages if embed else tuple(s for s in stages if s != "embed")
+        stages = stages if embed else tuple(s for s in stages if s != "embed")
+        # The one-command pipeline runs analysis itself, for every document, after ingestion.
+        self.stages = stages if analyse else tuple(s for s in stages if s != "analyse")
         self.embedder = get_embedder() if "embed" in self.stages else None
         emb = self.cfg["embedding"]
         self.limiter = RateLimiter(emb.get("per_minute", 100))
